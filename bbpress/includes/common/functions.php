@@ -684,6 +684,221 @@ function bbp_fix_post_author( $data = array(), $postarr = array() ) {
 }
 
 /**
+ * Remember the status to restore when a topic or reply is unspammed.
+ *
+ * For new submissions, use the status chosen before the pre-insert filters
+ * ran. For existing posts, use the current status.
+ *
+ * @since 2.6.26 bbPress (r8813)
+ *
+ * @param int    $post_id Topic or reply ID.
+ * @param string $status  Status before the post was marked as spam.
+ * @return int|false Meta ID on success, false on failure.
+ */
+function bbp_save_pre_spam_status( $post_id, $status ) {
+
+	// A post submitted directly as spam has no earlier status to restore.
+	if ( bbp_get_spam_status_id() === $status ) {
+		$status = bbp_get_public_status_id();
+	}
+
+	return add_post_meta( $post_id, '_bbp_spam_meta_status', $status );
+}
+
+/**
+ * Get the most recently added value for a post meta key.
+ *
+ * WordPress returns values in order of ascending meta ID. Requesting a
+ * single value would give us the oldest one.
+ *
+ * @since 2.6.26 bbPress (r8815)
+ *
+ * @param int    $post_id Post ID.
+ * @param string $key     Post meta key.
+ * @return mixed Most recent value, or false if the key has no values.
+ */
+function bbp_get_last_post_meta( $post_id, $key ) {
+	$values = get_post_meta( $post_id, $key, false );
+
+	return is_array( $values ) ? end( $values ) : $values;
+}
+
+/**
+ * Get the status immediately before the most recent Spam action.
+ *
+ * A post in Spam can be trashed and marked as spam again. The earlier
+ * status still applies when the original Spam action is undone.
+ *
+ * @since 2.6.26 bbPress (r8815)
+ *
+ * @param int $post_id Topic or reply ID.
+ * @return string Previous status, falling back to public if no history remains.
+ */
+function bbp_get_pre_spam_status( $post_id ) {
+	$status = bbp_get_last_post_meta( $post_id, '_bbp_spam_meta_status' );
+
+	if ( is_string( $status ) && ! empty( $status ) ) {
+		return $status;
+	}
+
+	// A saved trash record also tells us where the post came from.
+	$trash = bbp_get_last_post_meta( $post_id, '_bbp_spam_meta_trash' );
+	if ( is_array( $trash ) && ! empty( $trash['status'] ) ) {
+		return bbp_get_trash_status_id();
+	}
+
+	// Keep the original fallback for posts without a usable history.
+	return bbp_get_public_status_id();
+}
+
+/**
+ * Remove only the most recent value saved for a Spam action.
+ *
+ * @since 2.6.26 bbPress (r8815)
+ *
+ * @param int    $post_id Topic or reply ID.
+ * @param string $key     Spam metadata to remove, 'status' or 'trash'.
+ * @return void
+ */
+function bbp_delete_last_spam_meta( $post_id, $key ) {
+
+	// Keep the history if the post could not leave spam.
+	if ( empty( $post_id ) || ( bbp_get_spam_status_id() === get_post_status( $post_id ) ) ) {
+		return;
+	}
+
+	$meta_key = '_bbp_spam_meta_' . $key;
+	$values   = get_post_meta( $post_id, $meta_key, false );
+
+	// An ordinary Spam action has just one entry.
+	if ( ! is_array( $values ) || ( count( $values ) < 2 ) ) {
+		delete_post_meta( $post_id, $meta_key );
+		return;
+	}
+
+	// Deleting by value would remove every matching row, including older
+	// trips through the trash with the same status or timestamp.
+	$bbp_db  = bbp_db();
+	$meta_id = $bbp_db->get_var(
+		$bbp_db->prepare(
+			"SELECT meta_id FROM {$bbp_db->postmeta} WHERE post_id = %d AND meta_key = %s ORDER BY meta_id DESC LIMIT 1",
+			$post_id,
+			$meta_key
+		)
+	);
+
+	if ( ! empty( $meta_id ) ) {
+		delete_metadata_by_mid( 'post', (int) $meta_id );
+	}
+}
+
+/**
+ * Set missing trash metadata when a topic or reply first enters the Trash.
+ *
+ * wp_trash_post() skips posts already in the Trash. Give WordPress a date
+ * for scheduled cleanup and default to pending moderation on restore.
+ *
+ * This callback may move from `new_to_trash` to a bbPress action in the future.
+ *
+ * @since 2.6.26 bbPress (r8818)
+ *
+ * @param WP_Post|null $post Post object, or null if the post no longer exists.
+ * @return void
+ */
+function bbp_set_initial_trash_meta( $post ) {
+
+	// Most posts leaving spam do not go to the Trash
+	if ( ! ( $post instanceof WP_Post ) || ( bbp_get_trash_status_id() !== $post->post_status ) ) {
+		return;
+	}
+
+	// Bail if this is not a topic or reply
+	if ( ! in_array( $post->post_type, array( bbp_get_topic_post_type(), bbp_get_reply_post_type() ), true ) ) {
+		return;
+	}
+
+	// Preserve any existing trash date or restore status
+	add_post_meta( $post->ID, '_wp_trash_meta_status', bbp_get_pending_status_id(), true );
+	add_post_meta( $post->ID, '_wp_trash_meta_time',   time(),                      true );
+}
+
+/**
+ * Remember how to restore a trashed topic or reply before marking it as spam.
+ *
+ * WordPress clears trash metadata when a post leaves the trash, even if
+ * bbPress only moves it to spam temporarily.
+ *
+ * @since 2.6.26 bbPress (r8811)
+ *
+ * @param int $post_id Topic or reply ID.
+ * @return void
+ */
+function bbp_save_trash_meta_before_spam( $post_id = 0 ) {
+
+	// Only trashed posts have a second status to restore
+	if ( empty( $post_id ) || ( bbp_get_trash_status_id() !== get_post_status( $post_id ) ) ) {
+		return;
+	}
+
+	$status = bbp_get_last_post_meta( $post_id, '_wp_trash_meta_status' );
+	if ( ! is_string( $status ) || ( '' === $status ) ) {
+		return;
+	}
+
+	$trash = array(
+		'status'   => $status,
+		'time'     => bbp_get_last_post_meta( $post_id, '_wp_trash_meta_time' ),
+		'comments' => metadata_exists( 'post', $post_id, '_wp_trash_meta_comments_status' ),
+	);
+
+	add_post_meta( $post_id, '_bbp_spam_meta_trash', $trash );
+}
+
+/**
+ * Restore the original trash metadata when a topic or reply returns from spam.
+ *
+ * @since 2.6.26 bbPress (r8811)
+ *
+ * @param int $post_id Topic or reply ID.
+ * @return void
+ */
+function bbp_restore_trash_meta_after_spam( $post_id = 0 ) {
+
+	// Bail if the update failed
+	if ( empty( $post_id ) ) {
+		return;
+	}
+
+	$trash = bbp_get_last_post_meta( $post_id, '_bbp_spam_meta_trash' );
+	if ( ! is_array( $trash ) ) {
+
+		// A spam filter can delay a new post's first trip to the Trash.
+		bbp_set_initial_trash_meta( get_post( $post_id ) );
+		return;
+	}
+
+	bbp_delete_last_spam_meta( $post_id, 'trash' );
+
+	// Older versions of WordPress leave the original metadata in place
+	if ( ( bbp_get_trash_status_id() !== get_post_status( $post_id ) ) || metadata_exists( 'post', $post_id, '_wp_trash_meta_status' ) ) {
+		return;
+	}
+
+	if ( ! empty( $trash['status'] ) && is_string( $trash['status'] ) ) {
+		update_post_meta( $post_id, '_wp_trash_meta_status', $trash['status'] );
+	}
+
+	if ( ! empty( $trash['time'] ) ) {
+		add_post_meta( $post_id, '_wp_trash_meta_time', $trash['time'], true );
+	}
+
+	// WordPress also restored the comments when the post left the trash
+	if ( ! empty( $trash['comments'] ) && ! metadata_exists( 'post', $post_id, '_wp_trash_meta_comments_status' ) ) {
+		wp_trash_post_comments( $post_id );
+	}
+}
+
+/**
  * Use the previous status when restoring a forum, topic, or reply.
  *
  * Fixes an issue since WordPress 5.6.0. See
@@ -700,6 +915,15 @@ function bbp_fix_untrash_post_status( $new_status = 'draft', $post_id = 0, $prev
 	// Bail if not a forum, topic, or reply
 	if ( ! bbp_is_forum( $post_id ) && ! bbp_is_topic( $post_id ) && ! bbp_is_reply( $post_id ) ) {
 		return $new_status;
+	}
+
+	// Older versions of WordPress can keep more than one trip to the trash.
+	// Only override the oldest status when an earlier Spam action remains.
+	if ( metadata_exists( 'post', $post_id, '_bbp_spam_meta_trash' ) ) {
+		$latest = bbp_get_last_post_meta( $post_id, '_wp_trash_meta_status' );
+		if ( bbp_get_spam_status_id() === $latest ) {
+			return $latest;
+		}
 	}
 
 	// Prefer the previous status, falling back to the new status

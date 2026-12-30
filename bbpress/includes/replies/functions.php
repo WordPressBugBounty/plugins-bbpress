@@ -472,9 +472,9 @@ function bbp_new_reply_handler( $action = '' ) {
 
 		/** Spam Check ********************************************************/
 
-		// If reply or topic are spam, officially spam this reply
+		// Remember the intended status if the reply or its topic is spam
 		} elseif ( bbp_is_topic_spam( $topic_id ) || ( bbp_get_spam_status_id() === $reply_data['post_status'] ) ) {
-			add_post_meta( $reply_id, '_bbp_spam_meta_status', bbp_get_public_status_id() );
+			bbp_save_pre_spam_status( $reply_id, $reply_status );
 
 			// Only add to pre-spammed array if topic is spam
 			if ( bbp_is_topic_spam( $topic_id ) ) {
@@ -620,6 +620,11 @@ function bbp_edit_reply_handler( $action = '' ) {
 	/** Reply Topic ***********************************************************/
 
 	$topic_id = bbp_get_reply_topic_id( $reply_id );
+
+	// User cannot read parent topic ID
+	if ( ! current_user_can( 'read_topic', $topic_id ) ) {
+		bbp_add_error( 'bbp_edit_reply_topic_read', __( '<strong>Error</strong>: You do not have the capability to read or create new replies in this topic.', 'bbpress' ) );
+	}
 
 	/** Topic Forum ***********************************************************/
 
@@ -1928,7 +1933,7 @@ function bbp_spam_reply( $reply_id = 0 ) {
 	do_action( 'bbp_spam_reply', $reply_id );
 
 	// Add the original post status as post meta for future restoration
-	add_post_meta( $reply_id, '_bbp_spam_meta_status', $reply->post_status );
+	bbp_save_pre_spam_status( $reply_id, $reply->post_status );
 
 	// Set post status to spam
 	$reply->post_status = bbp_get_spam_status_id();
@@ -1970,22 +1975,16 @@ function bbp_unspam_reply( $reply_id = 0 ) {
 	// Execute pre unspam code
 	do_action( 'bbp_unspam_reply', $reply_id );
 
-	// Get pre spam status
-	$reply->post_status = get_post_meta( $reply_id, '_bbp_spam_meta_status', true );
-
-	// If no previous status, default to publish
-	if ( empty( $reply->post_status ) ) {
-		$reply->post_status = bbp_get_public_status_id();
-	}
-
-	// Delete pre spam meta
-	delete_post_meta( $reply_id, '_bbp_spam_meta_status' );
+	// Restore the status before the most recent Spam action.
+	$reply->post_status = bbp_get_pre_spam_status( $reply_id );
 
 	// No revisions
 	remove_action( 'pre_post_update', 'wp_save_post_revision' );
 
 	// Update the reply
 	$reply_id = wp_update_post( $reply );
+
+	bbp_delete_last_spam_meta( $reply_id, 'status' );
 
 	// Execute post unspam code
 	do_action( 'bbp_unspammed_reply', $reply_id );
@@ -2329,16 +2328,22 @@ function _bbp_has_replies_where( $where = '', $query = false ) {
  * @since 2.6.20 bbPress (r8013)
  */
 function bbp_reply_enforce_visibility() {
+	$is_edit = bbp_is_reply_edit();
 
-	// Bail if this is not a single reply request.
-	if ( ! bbp_is_single_reply() ) {
+	if ( ! $is_edit && ! bbp_is_single_reply() ) {
 		return;
 	}
 
 	$reply_id = bbp_get_reply_id();
 	$topic_id = bbp_get_reply_topic_id( $reply_id );
 
-	if ( ( ! bbp_is_reply_public( $reply_id ) && ! current_user_can( 'read_reply', $reply_id ) ) || ( ! bbp_is_topic_public( $topic_id ) && ! current_user_can( 'read_topic', $topic_id ) ) ) {
+	if ( ! bbp_is_reply_public( $reply_id ) && ! current_user_can( 'read_reply', $reply_id ) ) {
+		bbp_set_404();
+		return;
+	}
+
+	// Editing always requires the same topic access as saving.
+	if ( ( $is_edit || ! bbp_is_topic_public( $topic_id ) ) && ! current_user_can( 'read_topic', $topic_id ) ) {
 		bbp_set_404();
 	}
 }

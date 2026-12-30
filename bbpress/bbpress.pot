@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: JOHN JAMES JACOBY <jjj@bbpress.org>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T05:31:15+00:00\n"
-"Project-Id-Version: bbPress 2.6.25\n"
+"POT-Creation-Date: 2026-12-30T08:23:01+00:00\n"
+"Project-Id-Version: bbPress 2.6.26\n"
 "Report-Msgid-Bugs-To: https://bbpress.trac.wordpress.org\n"
 "X-Domain: bbpress\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -133,7 +133,7 @@ msgstr ""
 #: includes/admin/tools/common.php:440
 #: includes/admin/topics.php:995
 #: includes/extend/buddypress/activity.php:557
-#: includes/forums/template.php:2939
+#: includes/forums/template.php:2956
 #: includes/topics/template.php:49
 #: includes/topics/template.php:50
 #: templates/default/bbpress/content-statistics.php:30
@@ -151,7 +151,7 @@ msgstr ""
 #: includes/admin/topics.php:997
 #: includes/core/theme-compat.php:786
 #: includes/extend/buddypress/activity.php:567
-#: includes/forums/template.php:2997
+#: includes/forums/template.php:3014
 #: includes/replies/template.php:51
 #: includes/replies/template.php:52
 #: templates/default/bbpress/content-statistics.php:35
@@ -273,7 +273,7 @@ msgstr ""
 #: includes/admin/classes/class-bbp-admin.php:997
 #: includes/admin/classes/class-bbp-admin.php:1077
 #: includes/common/classes.php:496
-#: includes/replies/template.php:2748
+#: includes/replies/template.php:2753
 #, php-format
 msgid "%1$s - %2$s"
 msgstr ""
@@ -780,7 +780,7 @@ msgstr ""
 #: includes/admin/replies.php:961
 #: includes/admin/topics.php:259
 #: includes/admin/topics.php:1190
-#: includes/replies/template.php:2155
+#: includes/replies/template.php:2160
 #: includes/topics/template.php:3016
 msgid "Spam"
 msgstr ""
@@ -788,7 +788,7 @@ msgstr ""
 #: includes/admin/classes/class-bbp-topic-replies-list-table.php:97
 #: includes/admin/replies.php:976
 #: includes/admin/topics.php:1204
-#: includes/replies/template.php:2068
+#: includes/replies/template.php:2073
 #: includes/topics/template.php:2646
 msgid "Trash"
 msgstr ""
@@ -803,7 +803,7 @@ msgstr ""
 
 #: includes/admin/classes/class-bbp-topic-replies-list-table.php:154
 #: includes/admin/settings.php:473
-#: includes/common/template.php:2419
+#: includes/common/template.php:2433
 #: includes/forums/template.php:56
 #: includes/replies/template.php:57
 #: includes/replies/template.php:1946
@@ -1078,7 +1078,7 @@ msgid "&mdash;"
 msgstr ""
 
 #: includes/admin/forums.php:653
-#: includes/forums/template.php:648
+#: includes/forums/template.php:665
 msgid "No Topics"
 msgstr ""
 
@@ -1522,7 +1522,7 @@ msgstr ""
 
 #: includes/admin/replies.php:252
 #: includes/admin/topics.php:257
-#: includes/replies/template.php:2156
+#: includes/replies/template.php:2161
 #: includes/topics/template.php:3017
 msgid "Unspam"
 msgstr ""
@@ -1668,28 +1668,28 @@ msgstr ""
 
 #: includes/admin/replies.php:974
 #: includes/admin/topics.php:1202
-#: includes/replies/template.php:2093
+#: includes/replies/template.php:2098
 #: includes/topics/template.php:2675
 msgid "Restore this item from the Trash"
 msgstr ""
 
 #: includes/admin/replies.php:974
 #: includes/admin/topics.php:1202
-#: includes/replies/template.php:2069
+#: includes/replies/template.php:2074
 #: includes/topics/template.php:2647
 msgid "Restore"
 msgstr ""
 
 #: includes/admin/replies.php:976
 #: includes/admin/topics.php:1204
-#: includes/replies/template.php:2102
+#: includes/replies/template.php:2107
 #: includes/topics/template.php:2687
 msgid "Move this item to the Trash"
 msgstr ""
 
 #: includes/admin/replies.php:980
 #: includes/admin/topics.php:1208
-#: includes/replies/template.php:2112
+#: includes/replies/template.php:2117
 #: includes/topics/template.php:2701
 msgid "Delete this item permanently"
 msgstr ""
@@ -1878,7 +1878,7 @@ msgstr ""
 
 #: includes/admin/settings.php:248
 #: includes/admin/settings.php:481
-#: includes/common/template.php:2539
+#: includes/common/template.php:2553
 #: includes/search/template.php:177
 #: templates/default/bbpress/form-reply-search.php:20
 #: templates/default/bbpress/form-search.php:21
@@ -3510,13 +3510,13 @@ msgid "All Forums"
 msgstr ""
 
 #: includes/admin/tools/reset.php:35
-#: includes/topics/functions.php:4167
+#: includes/topics/functions.php:4169
 #: includes/topics/template.php:52
 msgid "All Topics"
 msgstr ""
 
 #: includes/admin/tools/reset.php:36
-#: includes/replies/functions.php:2375
+#: includes/replies/functions.php:2380
 #: includes/replies/template.php:54
 msgid "All Replies"
 msgstr ""
@@ -4179,22 +4179,22 @@ msgstr ""
 msgid "You are not allowed to attach media to this forum content."
 msgstr ""
 
-#: includes/common/formatting.php:858
+#: includes/common/formatting.php:895
 msgid "sometime"
 msgstr ""
 
-#: includes/common/formatting.php:859
+#: includes/common/formatting.php:896
 msgid "right now"
 msgstr ""
 
 #. translators: %s: Time period
-#: includes/common/formatting.php:861
+#: includes/common/formatting.php:898
 #, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: Number of years
-#: includes/common/formatting.php:866
+#: includes/common/formatting.php:903
 #, php-format
 msgid "%s year"
 msgid_plural "%s years"
@@ -4202,7 +4202,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of months
-#: includes/common/formatting.php:869
+#: includes/common/formatting.php:906
 #, php-format
 msgid "%s month"
 msgid_plural "%s months"
@@ -4210,7 +4210,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of weeks
-#: includes/common/formatting.php:872
+#: includes/common/formatting.php:909
 #, php-format
 msgid "%s week"
 msgid_plural "%s weeks"
@@ -4218,7 +4218,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of days
-#: includes/common/formatting.php:875
+#: includes/common/formatting.php:912
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -4226,7 +4226,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of hours
-#: includes/common/formatting.php:878
+#: includes/common/formatting.php:915
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
@@ -4234,7 +4234,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of minutes
-#: includes/common/formatting.php:881
+#: includes/common/formatting.php:918
 #, php-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -4242,63 +4242,63 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of seconds
-#: includes/common/formatting.php:884
+#: includes/common/formatting.php:921
 #, php-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/common/formatting.php:954
+#: includes/common/formatting.php:991
 msgctxt "Separator in time since"
 msgid ","
 msgstr ""
 
 #. translators: %s: Number of pending topics
 #. translators: %s: Number of pending replies
-#: includes/common/functions.php:1071
-#: includes/common/functions.php:1125
+#: includes/common/functions.php:1295
+#: includes/common/functions.php:1349
 #, php-format
 msgid "Pending: %s"
 msgstr ""
 
 #. translators: %s: Number of private topics
 #. translators: %s: Number of private replies
-#: includes/common/functions.php:1078
-#: includes/common/functions.php:1132
+#: includes/common/functions.php:1302
+#: includes/common/functions.php:1356
 #, php-format
 msgid "Private: %s"
 msgstr ""
 
 #. translators: %s: Number of hidden topics
 #. translators: %s: Number of hidden replies
-#: includes/common/functions.php:1085
-#: includes/common/functions.php:1139
+#: includes/common/functions.php:1309
+#: includes/common/functions.php:1363
 #, php-format
 msgid "Hidden: %s"
 msgstr ""
 
 #. translators: %s: Number of spam topics
 #. translators: %s: Number of spam replies
-#: includes/common/functions.php:1092
-#: includes/common/functions.php:1146
+#: includes/common/functions.php:1316
+#: includes/common/functions.php:1370
 #, php-format
 msgid "Spammed: %s"
 msgstr ""
 
 #. translators: %s: Number of trashed topics
 #. translators: %s: Number of trashed replies
-#: includes/common/functions.php:1099
-#: includes/common/functions.php:1153
+#: includes/common/functions.php:1323
+#: includes/common/functions.php:1377
 #, php-format
 msgid "Trashed: %s"
 msgstr ""
 
-#: includes/common/functions.php:1328
+#: includes/common/functions.php:1552
 msgid "<strong>Error</strong>: Invalid author name."
 msgstr ""
 
-#: includes/common/functions.php:1334
+#: includes/common/functions.php:1558
 msgid "<strong>Error</strong>: Invalid email address."
 msgstr ""
 
@@ -4495,11 +4495,11 @@ msgstr ""
 msgid "None available"
 msgstr ""
 
-#: includes/common/template.php:2340
+#: includes/common/template.php:2354
 msgid "Home"
 msgstr ""
 
-#: includes/common/template.php:2410
+#: includes/common/template.php:2424
 msgid "(Edit)"
 msgstr ""
 
@@ -4508,9 +4508,9 @@ msgstr ""
 #. translators: %s: Topic tag name
 #. translators: %s: Topic current tag name wrapped in span tags
 #. translators: %s - topic tag name
-#: includes/common/template.php:2415
-#: includes/common/template.php:2535
-#: includes/common/template.php:2846
+#: includes/common/template.php:2429
+#: includes/common/template.php:2549
+#: includes/common/template.php:2860
 #: includes/core/theme-compat.php:895
 #: templates/default/extras/taxonomy-topic-tag-edit.php:22
 #: templates/default/extras/taxonomy-topic-tag.php:21
@@ -4518,123 +4518,123 @@ msgstr ""
 msgid "Topic Tag: %s"
 msgstr ""
 
-#: includes/common/template.php:2438
+#: includes/common/template.php:2452
 msgid "&lsaquo;"
 msgstr ""
 
-#: includes/common/template.php:2438
+#: includes/common/template.php:2452
 msgid "&rsaquo;"
 msgstr ""
 
-#: includes/common/template.php:2763
+#: includes/common/template.php:2777
 msgid "Log Out"
 msgstr ""
 
 #. translators: %s: Forum title
-#: includes/common/template.php:2804
+#: includes/common/template.php:2818
 #, php-format
 msgid "Forum Edit: %s"
 msgstr ""
 
 #. translators: %s: Topic title
-#: includes/common/template.php:2810
+#: includes/common/template.php:2824
 #, php-format
 msgid "Topic Edit: %s"
 msgstr ""
 
 #. translators: %s: Reply title
-#: includes/common/template.php:2816
+#: includes/common/template.php:2830
 #, php-format
 msgid "Reply Edit: %s"
 msgstr ""
 
 #. translators: %s: Topic tag name
-#: includes/common/template.php:2822
+#: includes/common/template.php:2836
 #, php-format
 msgid "Topic Tag Edit: %s"
 msgstr ""
 
 #. translators: %s: Forum title
-#: includes/common/template.php:2830
+#: includes/common/template.php:2844
 #, php-format
 msgid "Forum: %s"
 msgstr ""
 
 #. translators: %s: Topic title
-#: includes/common/template.php:2836
+#: includes/common/template.php:2850
 #, php-format
 msgid "Topic: %s"
 msgstr ""
 
-#: includes/common/template.php:2859
+#: includes/common/template.php:2873
 msgid "Your Topics"
 msgstr ""
 
 #. translators: user's display name
-#: includes/common/template.php:2863
+#: includes/common/template.php:2877
 #, php-format
 msgid "%s's Topics"
 msgstr ""
 
-#: includes/common/template.php:2869
+#: includes/common/template.php:2883
 msgid "Your Replies"
 msgstr ""
 
 #. translators: user's display name
-#: includes/common/template.php:2873
+#: includes/common/template.php:2887
 #, php-format
 msgid "%s's Replies"
 msgstr ""
 
-#: includes/common/template.php:2879
+#: includes/common/template.php:2893
 msgid "Your Favorites"
 msgstr ""
 
 #. translators: user's display name
 #. translators: %s: User's display name
-#: includes/common/template.php:2883
+#: includes/common/template.php:2897
 #: templates/default/bbpress/user-details.php:92
 #, php-format
 msgid "%s's Favorites"
 msgstr ""
 
-#: includes/common/template.php:2889
+#: includes/common/template.php:2903
 msgid "Your Subscriptions"
 msgstr ""
 
 #. translators: user's display name
 #. translators: %s: User's display name
-#: includes/common/template.php:2893
+#: includes/common/template.php:2907
 #: templates/default/bbpress/user-details.php:107
 #, php-format
 msgid "%s's Subscriptions"
 msgstr ""
 
-#: includes/common/template.php:2898
+#: includes/common/template.php:2912
 msgid "Your Profile"
 msgstr ""
 
 #. translators: user's display name
 #. translators: %s: User's display name
-#: includes/common/template.php:2902
+#: includes/common/template.php:2916
 #: templates/default/bbpress/user-details.php:33
 #, php-format
 msgid "%s's Profile"
 msgstr ""
 
-#: includes/common/template.php:2909
+#: includes/common/template.php:2923
 msgid "Edit Your Profile"
 msgstr ""
 
 #. translators: %s: User's display name
-#: includes/common/template.php:2915
+#: includes/common/template.php:2929
 #: templates/default/bbpress/user-details.php:124
 #, php-format
 msgid "Edit %s's Profile"
 msgstr ""
 
 #. translators: %s: View title
-#: includes/common/template.php:2924
+#: includes/common/template.php:2938
 #, php-format
 msgid "View: %s"
 msgstr ""
@@ -5019,12 +5019,12 @@ msgstr ""
 
 #: includes/extend/buddypress/groups.php:1005
 #: includes/extend/buddypress/groups.php:1170
-#: includes/extend/buddypress/notifications.php:233
+#: includes/extend/buddypress/notifications.php:348
 #: includes/forums/functions.php:159
 #: includes/forums/functions.php:446
 #: includes/replies/functions.php:163
 #: includes/replies/functions.php:583
-#: includes/replies/functions.php:1372
+#: includes/replies/functions.php:1377
 #: includes/topics/functions.php:136
 #: includes/topics/functions.php:531
 #: includes/topics/functions.php:1209
@@ -5062,9 +5062,13 @@ msgstr ""
 msgid "Subscribed Topics"
 msgstr ""
 
+#: includes/extend/buddypress/notifications.php:179
+msgid "This notification is no longer available."
+msgstr ""
+
 #. translators: 1: Number of replies, 2: Topic title
-#: includes/extend/buddypress/notifications.php:92
-#: includes/extend/buddypress/notifications.php:116
+#: includes/extend/buddypress/notifications.php:209
+#: includes/extend/buddypress/notifications.php:233
 #, php-format
 msgid "You have %1$d new reply to %2$s"
 msgid_plural "You have %1$d new replies to %2$s"
@@ -5072,16 +5076,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of replies, 2: Topic title, 3: Reply author name
-#: includes/extend/buddypress/notifications.php:109
+#: includes/extend/buddypress/notifications.php:226
 #, php-format
 msgid "You have %1$d new reply to %2$s from %3$s"
 msgstr ""
 
-#: includes/extend/buddypress/notifications.php:124
+#: includes/extend/buddypress/notifications.php:241
 msgid "Topic Replies"
 msgstr ""
 
-#: includes/extend/buddypress/notifications.php:237
+#: includes/extend/buddypress/notifications.php:352
 msgid "<strong>Error</strong>: You do not have permission to mark notifications for that user."
 msgstr ""
 
@@ -5307,13 +5311,13 @@ msgstr ""
 msgid "Forum scheduled."
 msgstr ""
 
-#: includes/forums/template.php:918
+#: includes/forums/template.php:935
 #: includes/topics/template.php:1869
 #: includes/users/template.php:1339
 msgid "Subscribe"
 msgstr ""
 
-#: includes/forums/template.php:919
+#: includes/forums/template.php:936
 #: includes/topics/template.php:1870
 #: includes/users/subscriptions.php:248
 #: includes/users/template.php:1340
@@ -5321,8 +5325,8 @@ msgid "Unsubscribe"
 msgstr ""
 
 #. translators: %s: Number of topics
-#: includes/forums/template.php:1258
-#: includes/forums/template.php:2269
+#: includes/forums/template.php:1275
+#: includes/forums/template.php:2286
 #, php-format
 msgid "%s topic"
 msgid_plural "%s topics"
@@ -5331,7 +5335,7 @@ msgstr[1] ""
 
 #. translators: %s: Number of hidden topics
 #. translators: %s: Number of hidden replies
-#: includes/forums/template.php:1274
+#: includes/forums/template.php:1291
 #: includes/topics/template.php:2138
 #, php-format
 msgid "(+%s hidden)"
@@ -5340,7 +5344,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of replies
-#: includes/forums/template.php:2252
+#: includes/forums/template.php:2269
 #: includes/topics/template.php:2122
 #, php-format
 msgid "%s reply"
@@ -5348,63 +5352,63 @@ msgid_plural "%s replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2279
+#: includes/forums/template.php:2296
 #, php-format
 msgid "This category has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgid_plural "This category has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2281
+#: includes/forums/template.php:2298
 #, php-format
 msgid "This forum has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgid_plural "This forum has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2287
+#: includes/forums/template.php:2304
 #, php-format
 msgid "This category has %1$s, and was last updated %2$s by %3$s."
 msgid_plural "This category has %1$s, and was last updated %2$s by %3$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2289
+#: includes/forums/template.php:2306
 #, php-format
 msgid "This forum has %1$s, and was last updated %2$s by %3$s."
 msgid_plural "This forum has %1$s, and was last updated %2$s by %3$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2296
+#: includes/forums/template.php:2313
 #, php-format
 msgid "This category has %1$s and %2$s."
 msgid_plural "This category has %1$s and %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2298
+#: includes/forums/template.php:2315
 #, php-format
 msgid "This forum has %1$s and %2$s."
 msgid_plural "This forum has %1$s and %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2304
+#: includes/forums/template.php:2321
 #, php-format
 msgid "This category has %1$s."
 msgid_plural "This category has %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2306
+#: includes/forums/template.php:2323
 #, php-format
 msgid "This forum has %1$s."
 msgid_plural "This forum has %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/forums/template.php:2310
+#: includes/forums/template.php:2327
 msgid "This forum is empty."
 msgstr ""
 
@@ -5429,6 +5433,7 @@ msgid "<strong>Error</strong>: Topic does not exist."
 msgstr ""
 
 #: includes/replies/functions.php:227
+#: includes/replies/functions.php:626
 msgid "<strong>Error</strong>: You do not have the capability to read or create new replies in this topic."
 msgstr ""
 
@@ -5460,12 +5465,12 @@ msgid "<strong>Error</strong>: Forum does not exist."
 msgstr ""
 
 #: includes/replies/functions.php:275
-#: includes/replies/functions.php:633
+#: includes/replies/functions.php:638
 msgid "<strong>Error</strong>: This forum is a category. No replies can be created in this forum."
 msgstr ""
 
 #: includes/replies/functions.php:282
-#: includes/replies/functions.php:640
+#: includes/replies/functions.php:645
 msgid "<strong>Error</strong>: This forum has been closed to new replies."
 msgstr ""
 
@@ -5482,7 +5487,7 @@ msgid "<strong>Error</strong>: The forums are not accepting new replies."
 msgstr ""
 
 #: includes/replies/functions.php:334
-#: includes/replies/functions.php:677
+#: includes/replies/functions.php:682
 msgid "<strong>Error</strong>: Your reply cannot be empty."
 msgstr ""
 
@@ -5499,7 +5504,7 @@ msgid "<strong>Error</strong>: Topic is closed."
 msgstr ""
 
 #: includes/replies/functions.php:443
-#: includes/replies/functions.php:793
+#: includes/replies/functions.php:798
 msgid "<strong>Error</strong>: There was a problem adding the tags to the topic."
 msgstr ""
 
@@ -5521,24 +5526,24 @@ msgstr ""
 
 #: includes/replies/functions.php:594
 #: includes/replies/functions.php:599
-#: includes/replies/functions.php:737
+#: includes/replies/functions.php:742
 msgid "<strong>Error</strong>: You do not have permission to edit that reply."
 msgstr ""
 
-#: includes/replies/functions.php:645
+#: includes/replies/functions.php:650
 msgid "<strong>Error</strong>: This forum is private and you do not have the capability to read or create new replies in it."
 msgstr ""
 
-#: includes/replies/functions.php:649
+#: includes/replies/functions.php:654
 msgid "<strong>Error</strong>: This forum is hidden and you do not have the capability to read or create new replies in it."
 msgstr ""
 
-#: includes/replies/functions.php:683
+#: includes/replies/functions.php:688
 msgid "<strong>Error</strong>: Your reply cannot be edited at this time."
 msgstr ""
 
-#: includes/replies/functions.php:707
-#: includes/replies/functions.php:1681
+#: includes/replies/functions.php:712
+#: includes/replies/functions.php:1686
 #: includes/topics/functions.php:326
 #: includes/topics/functions.php:671
 #: includes/topics/functions.php:2278
@@ -5547,119 +5552,119 @@ msgid "<strong>Error</strong>: You do not have permission to do that."
 msgstr ""
 
 #. translators: %s: Error message
-#: includes/replies/functions.php:859
+#: includes/replies/functions.php:864
 #, php-format
 msgid "<strong>Error</strong>: The following problem(s) have been found with your reply: %sPlease try again."
 msgstr ""
 
-#: includes/replies/functions.php:1348
+#: includes/replies/functions.php:1353
 #: includes/topics/functions.php:1514
 msgid "<strong>Error</strong>: A reply ID is required."
 msgstr ""
 
-#: includes/replies/functions.php:1357
+#: includes/replies/functions.php:1362
 msgid "<strong>Error</strong>: The reply you want to move was not found."
 msgstr ""
 
-#: includes/replies/functions.php:1367
+#: includes/replies/functions.php:1372
 msgid "<strong>Error</strong>: The topic you want to move from was not found."
 msgstr ""
 
-#: includes/replies/functions.php:1378
+#: includes/replies/functions.php:1383
 #: includes/topics/functions.php:1222
 #: includes/topics/functions.php:1545
 msgid "<strong>Error</strong>: You do not have permission to edit the source topic."
 msgstr ""
 
-#: includes/replies/functions.php:1388
+#: includes/replies/functions.php:1393
 msgid "<strong>Error</strong>: You need to choose a valid move option."
 msgstr ""
 
-#: includes/replies/functions.php:1401
+#: includes/replies/functions.php:1406
 #: includes/topics/functions.php:1568
 msgid "<strong>Error</strong>: A topic ID is required."
 msgstr ""
 
-#: includes/replies/functions.php:1411
+#: includes/replies/functions.php:1416
 msgid "<strong>Error</strong>: The topic you want to move to was not found."
 msgstr ""
 
-#: includes/replies/functions.php:1416
+#: includes/replies/functions.php:1421
 #: includes/topics/functions.php:1249
 #: includes/topics/functions.php:1588
 msgid "<strong>Error</strong>: You do not have permission to edit the destination topic."
 msgstr ""
 
-#: includes/replies/functions.php:1496
+#: includes/replies/functions.php:1501
 #: includes/topics/functions.php:1645
 msgid "<strong>Error</strong>: There was a problem converting the reply into the topic. Please try again."
 msgstr ""
 
-#: includes/replies/functions.php:1503
+#: includes/replies/functions.php:1508
 #: includes/topics/functions.php:1652
 msgid "<strong>Error</strong>: You do not have permission to create new topics. The reply could not be converted into a topic."
 msgstr ""
 
-#: includes/replies/functions.php:1675
+#: includes/replies/functions.php:1680
 msgid "<strong>Error</strong>: This reply could not be found or no longer exists."
 msgstr ""
 
-#: includes/replies/functions.php:1762
+#: includes/replies/functions.php:1767
 msgid "<strong>Error</strong>: There was a problem approving the reply."
 msgstr ""
 
-#: includes/replies/functions.php:1762
+#: includes/replies/functions.php:1767
 msgid "<strong>Error</strong>: There was a problem unapproving the reply."
 msgstr ""
 
-#: includes/replies/functions.php:1773
+#: includes/replies/functions.php:1778
 msgid "<strong>Error</strong>: There was a problem unmarking the reply as spam."
 msgstr ""
 
-#: includes/replies/functions.php:1773
+#: includes/replies/functions.php:1778
 msgid "<strong>Error</strong>: There was a problem marking the reply as spam."
 msgstr ""
 
-#: includes/replies/functions.php:1788
+#: includes/replies/functions.php:1793
 msgid "<strong>Error</strong>: There was a problem trashing the reply."
 msgstr ""
 
-#: includes/replies/functions.php:1796
+#: includes/replies/functions.php:1801
 msgid "<strong>Error</strong>: There was a problem untrashing the reply."
 msgstr ""
 
-#: includes/replies/functions.php:1804
+#: includes/replies/functions.php:1809
 msgid "<strong>Error</strong>: There was a problem deleting the reply."
 msgstr ""
 
-#: includes/replies/functions.php:1838
+#: includes/replies/functions.php:1843
 msgctxt "Publish the reply"
 msgid "Publish"
 msgstr ""
 
-#: includes/replies/functions.php:1839
+#: includes/replies/functions.php:1844
 msgctxt "Spam the reply"
 msgid "Spam"
 msgstr ""
 
-#: includes/replies/functions.php:1840
+#: includes/replies/functions.php:1845
 msgctxt "Trash the reply"
 msgid "Trash"
 msgstr ""
 
-#: includes/replies/functions.php:1841
+#: includes/replies/functions.php:1846
 msgctxt "Mark reply as pending"
 msgid "Pending"
 msgstr ""
 
-#: includes/replies/functions.php:2373
+#: includes/replies/functions.php:2378
 msgid "All Posts"
 msgstr ""
 
 #. translators: %s: Number of replies
 #. translators: %s: Number of replies to the topic
-#: includes/replies/functions.php:2421
-#: includes/topics/functions.php:4215
+#: includes/replies/functions.php:2426
+#: includes/topics/functions.php:4217
 #, php-format
 msgid "Replies: %s"
 msgstr ""
@@ -5810,46 +5815,46 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/replies/template.php:2070
+#: includes/replies/template.php:2075
 #: includes/topics/template.php:2648
 #: templates/default/bbpress/form-topic-tag.php:126
 #: templates/default/bbpress/form-topic-tag.php:145
 msgid "Delete"
 msgstr ""
 
-#: includes/replies/template.php:2112
+#: includes/replies/template.php:2117
 #: includes/topics/template.php:2701
 msgid "Are you sure you want to delete that permanently?"
 msgstr ""
 
-#: includes/replies/template.php:2223
+#: includes/replies/template.php:2228
 msgid "Move"
 msgstr ""
 
-#: includes/replies/template.php:2224
+#: includes/replies/template.php:2229
 msgid "Move this reply"
 msgstr ""
 
-#: includes/replies/template.php:2289
+#: includes/replies/template.php:2294
 msgid "Split"
 msgstr ""
 
-#: includes/replies/template.php:2290
+#: includes/replies/template.php:2295
 msgid "Split the topic from this reply"
 msgstr ""
 
-#: includes/replies/template.php:2353
+#: includes/replies/template.php:2358
 msgctxt "Pending Status"
 msgid "Approve"
 msgstr ""
 
-#: includes/replies/template.php:2354
+#: includes/replies/template.php:2359
 msgctxt "Pending Status"
 msgid "Unapprove"
 msgstr ""
 
 #. translators: %s: Number of reply threads
-#: includes/replies/template.php:2543
+#: includes/replies/template.php:2548
 #, php-format
 msgid "Viewing %1$s reply thread"
 msgid_plural "Viewing %1$s reply threads"
@@ -5857,7 +5862,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: Number of replies
-#: includes/replies/template.php:2551
+#: includes/replies/template.php:2556
 #, php-format
 msgid "Viewing %1$s reply"
 msgid_plural "Viewing %1$s replies"
@@ -5865,7 +5870,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of replies being viewed, 2: Starting reply number, 3: Ending reply number, 4: Total replies
-#: includes/replies/template.php:2556
+#: includes/replies/template.php:2561
 #, php-format
 msgid "Viewing %2$s replies (of %4$s total)"
 msgid_plural "Viewing %1$s replies - %2$s through %3$s (of %4$s total)"
@@ -5873,7 +5878,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: Number of posts
-#: includes/replies/template.php:2566
+#: includes/replies/template.php:2571
 #, php-format
 msgid "Viewing %1$s post"
 msgid_plural "Viewing %1$s posts"
@@ -5881,14 +5886,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of posts being viewed, 2: Starting post number, 3: Ending post number, 4: Total posts
-#: includes/replies/template.php:2571
+#: includes/replies/template.php:2576
 #, php-format
 msgid "Viewing %2$s post (of %4$s total)"
 msgid_plural "Viewing %1$s posts - %2$s through %3$s (of %4$s total)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/replies/template.php:2746
+#: includes/replies/template.php:2751
 msgctxt "Default reply to dropdown text"
 msgid "None"
 msgstr ""
@@ -6623,7 +6628,7 @@ msgstr ""
 msgid "Registration complete. Please check your e-mail."
 msgstr ""
 
-#: includes/users/template.php:2603
+#: includes/users/template.php:2607
 msgid "Moderators:"
 msgstr ""
 
